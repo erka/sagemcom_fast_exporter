@@ -453,7 +453,7 @@ fn parse_nonce(value: &serde_json::Value) -> Result<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{parse_login_reply, parse_nonce, Error};
+    use super::{Error, parse_login_reply, parse_nonce};
     use serde_json::json;
 
     #[test]

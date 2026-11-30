@@ -14,7 +14,9 @@ mod api {
         let value = serde_json::Value::deserialize(deserializer)?;
         match value {
             serde_json::Value::String(s) => s.parse().map_err(de::Error::custom),
-            serde_json::Value::Number(n) => n.as_u64().ok_or_else(|| de::Error::custom("invalid number")),
+            serde_json::Value::Number(n) => n
+                .as_u64()
+                .ok_or_else(|| de::Error::custom("invalid number")),
             _ => Err(de::Error::custom("expected string or number")),
         }
     }
@@ -288,33 +290,89 @@ mod api {
 
     #[derive(Debug, Clone, Default, Deserialize)]
     pub struct SsidStats {
-        #[serde(rename = "BytesReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BytesReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub bytes_received: u64,
-        #[serde(rename = "BytesSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BytesSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub bytes_sent: u64,
-        #[serde(rename = "PacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "PacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub packets_received: u64,
-        #[serde(rename = "PacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "PacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub packets_sent: u64,
-        #[serde(rename = "BroadcastPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BroadcastPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub broadcast_packets_received: u64,
-        #[serde(rename = "BroadcastPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BroadcastPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub broadcast_packets_sent: u64,
-        #[serde(rename = "MulticastPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "MulticastPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub multicast_packets_received: u64,
-        #[serde(rename = "MulticastPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "MulticastPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub multicast_packets_sent: u64,
-        #[serde(rename = "UnicastPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "UnicastPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub unicast_packets_received: u64,
-        #[serde(rename = "UnicastPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "UnicastPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub unicast_packets_sent: u64,
-        #[serde(rename = "ErrorsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "ErrorsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub errors_received: u64,
-        #[serde(rename = "ErrorsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "ErrorsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub errors_sent: u64,
-        #[serde(rename = "DiscardPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "DiscardPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub discard_packets_received: u64,
-        #[serde(rename = "DiscardPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "DiscardPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub discard_packets_sent: u64,
     }
 
@@ -431,33 +489,89 @@ mod api {
 
     #[derive(Debug, Clone, Default, Deserialize)]
     pub struct InterfaceStats {
-        #[serde(rename = "BytesReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BytesReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub bytes_received: u64,
-        #[serde(rename = "BytesSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BytesSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub bytes_sent: u64,
-        #[serde(rename = "PacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "PacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub packets_received: u64,
-        #[serde(rename = "PacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "PacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub packets_sent: u64,
-        #[serde(rename = "BroadcastPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BroadcastPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub broadcast_packets_received: u64,
-        #[serde(rename = "BroadcastPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "BroadcastPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub broadcast_packets_sent: u64,
-        #[serde(rename = "MulticastPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "MulticastPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub multicast_packets_received: u64,
-        #[serde(rename = "MulticastPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "MulticastPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub multicast_packets_sent: u64,
-        #[serde(rename = "UnicastPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "UnicastPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub unicast_packets_received: u64,
-        #[serde(rename = "UnicastPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "UnicastPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub unicast_packets_sent: u64,
-        #[serde(rename = "ErrorsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "ErrorsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub errors_received: u64,
-        #[serde(rename = "ErrorsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "ErrorsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub errors_sent: u64,
-        #[serde(rename = "DiscardPacketsReceived", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "DiscardPacketsReceived",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub discard_packets_received: u64,
-        #[serde(rename = "DiscardPacketsSent", deserialize_with = "deserialize_string_or_num", default)]
+        #[serde(
+            rename = "DiscardPacketsSent",
+            deserialize_with = "deserialize_string_or_num",
+            default
+        )]
         pub discard_packets_sent: u64,
     }
 
@@ -482,7 +596,7 @@ mod api {
     }
 }
 
-pub use api::{DeviceResponse, Device, Ethernet, Optical, ResourceUsage, Wifi};
+pub use api::{Device, DeviceResponse, Ethernet, Optical, ResourceUsage, Wifi};
 
 #[derive(Clone)]
 pub struct Scraper {
@@ -524,88 +638,113 @@ impl Scraper {
 
         let result = self.client.api_request(actions).await?;
         tracing::debug!("get_device response: {}", result);
-        
+
         let reply = result.get("reply").ok_or_else(|| {
             crate::error::Error::InvalidResponse("no reply in response".to_string())
         })?;
 
-        let actions_arr = reply.get("actions").and_then(|a| a.as_array())
-            .ok_or_else(|| crate::error::Error::InvalidResponse("no actions in reply".to_string()))?;
+        let actions_arr = reply
+            .get("actions")
+            .and_then(|a| a.as_array())
+            .ok_or_else(|| {
+                crate::error::Error::InvalidResponse("no actions in reply".to_string())
+            })?;
 
         let mut device = Device::default();
 
         for action in actions_arr {
-            let callbacks = action.get("callbacks").and_then(|c| c.as_array())
+            let callbacks = action
+                .get("callbacks")
+                .and_then(|c| c.as_array())
                 .ok_or_else(|| crate::error::Error::InvalidResponse("no callbacks".to_string()))?;
 
             for callback in callbacks {
-                let value = callback.get("parameters")
-                    .and_then(|p| p.get("value"));
+                let value = callback.get("parameters").and_then(|p| p.get("value"));
 
-                let xpath = callback.get("xpath")
-                    .and_then(|x| x.as_str())
-                    .unwrap_or("");
+                let xpath = callback.get("xpath").and_then(|x| x.as_str()).unwrap_or("");
 
                 if let Some(v) = value {
                     match xpath {
                         "Device/DeviceInfo" => {
                             tracing::debug!("parsing Device/DeviceInfo: {}", v);
                             let mut json_str = v.to_string();
-                            json_str = json_str.replace("1-01-01T00:00:00+0000", "0001-01-01T00:00:00+0000");
+                            json_str = json_str
+                                .replace("1-01-01T00:00:00+0000", "0001-01-01T00:00:00+0000");
                             let d: Device = serde_json::from_str(&json_str)?;
                             device.device_info = d.device_info;
                             tracing::debug!("DeviceInfo parsed: {:?}", device.device_info);
-                        },
+                        }
                         "Device/WiFi" => {
                             tracing::debug!("parsing Device/WiFi: {}", v);
                             if let Some(wifi_data) = v.get("WiFi") {
                                 match serde_json::from_value::<Wifi>(wifi_data.clone()) {
                                     Ok(wifi) => {
-                                        tracing::debug!("WiFi parsed: {} radios, {} ssids", wifi.radios.len(), wifi.ssids.len());
+                                        tracing::debug!(
+                                            "WiFi parsed: {} radios, {} ssids",
+                                            wifi.radios.len(),
+                                            wifi.ssids.len()
+                                        );
                                         device.wifi = wifi;
-                                    },
+                                    }
                                     Err(e) => tracing::debug!("WiFi parse error: {}", e),
                                 }
                             } else {
                                 match serde_json::from_value::<Wifi>(v.clone()) {
                                     Ok(wifi) => {
-                                        tracing::debug!("WiFi parsed: {} radios, {} ssids", wifi.radios.len(), wifi.ssids.len());
+                                        tracing::debug!(
+                                            "WiFi parsed: {} radios, {} ssids",
+                                            wifi.radios.len(),
+                                            wifi.ssids.len()
+                                        );
                                         device.wifi = wifi;
-                                    },
+                                    }
                                     Err(e) => tracing::debug!("WiFi parse error: {}", e),
                                 }
                             }
-                        },
+                        }
                         "Device/Ethernet" => {
                             tracing::debug!("parsing Device/Ethernet: {}", v);
                             if let Some(eth_data) = v.get("Ethernet") {
                                 match serde_json::from_value::<Ethernet>(eth_data.clone()) {
                                     Ok(eth) => {
-                                        tracing::debug!("Ethernet parsed: {} interfaces", eth.interfaces.len());
+                                        tracing::debug!(
+                                            "Ethernet parsed: {} interfaces",
+                                            eth.interfaces.len()
+                                        );
                                         device.ethernet = eth;
-                                    },
+                                    }
                                     Err(e) => tracing::debug!("Ethernet parse error: {}", e),
                                 }
                             } else {
                                 match serde_json::from_value::<Ethernet>(v.clone()) {
                                     Ok(eth) => {
-                                        tracing::debug!("Ethernet parsed: {} interfaces", eth.interfaces.len());
+                                        tracing::debug!(
+                                            "Ethernet parsed: {} interfaces",
+                                            eth.interfaces.len()
+                                        );
                                         device.ethernet = eth;
-                                    },
+                                    }
                                     Err(e) => tracing::debug!("Ethernet parse error: {}", e),
                                 }
                             }
-                        },
+                        }
                         "Device/Optical" => {
                             tracing::debug!("parsing Device/Optical: {}", v);
                             if let Some(optical_data) = v.get("Optical") {
-                                let interfaces = optical_data.get("Interfaces")
+                                let interfaces = optical_data
+                                    .get("Interfaces")
                                     .and_then(|i| i.as_array())
                                     .cloned();
                                 if let Some(iface_list) = interfaces {
-                                    tracing::debug!("Found {} optical interfaces", iface_list.len());
+                                    tracing::debug!(
+                                        "Found {} optical interfaces",
+                                        iface_list.len()
+                                    );
                                     let opt = Optical {
-                                        interfaces: iface_list.into_iter().filter_map(|i| serde_json::from_value(i).ok()).collect()
+                                        interfaces: iface_list
+                                            .into_iter()
+                                            .filter_map(|i| serde_json::from_value(i).ok())
+                                            .collect(),
                                     };
                                     device.optical = opt;
                                 } else {
@@ -614,7 +753,7 @@ impl Scraper {
                             } else {
                                 tracing::debug!("No 'Optical' key in response");
                             }
-                        },
+                        }
                         _ => {}
                     }
                 }
@@ -658,58 +797,74 @@ impl Scraper {
             crate::error::Error::InvalidResponse("no reply in response".to_string())
         })?;
 
-        let actions_arr = reply.get("actions").and_then(|a| a.as_array())
-            .ok_or_else(|| crate::error::Error::InvalidResponse("no actions in reply".to_string()))?;
+        let actions_arr = reply
+            .get("actions")
+            .and_then(|a| a.as_array())
+            .ok_or_else(|| {
+                crate::error::Error::InvalidResponse("no actions in reply".to_string())
+            })?;
 
         let mut usage = ResourceUsage::default();
 
         for action in actions_arr {
-            let callbacks = action.get("callbacks").and_then(|c| c.as_array())
+            let callbacks = action
+                .get("callbacks")
+                .and_then(|c| c.as_array())
                 .ok_or_else(|| crate::error::Error::InvalidResponse("no callbacks".to_string()))?;
 
             for callback in callbacks {
-                let value = callback.get("parameters")
-                    .and_then(|p| p.get("value"));
+                let value = callback.get("parameters").and_then(|p| p.get("value"));
 
-                let xpath = callback.get("xpath")
-                    .and_then(|x| x.as_str())
-                    .unwrap_or("");
+                let xpath = callback.get("xpath").and_then(|x| x.as_str()).unwrap_or("");
 
                 if let Some(v) = value {
                     match xpath {
                         "Device/DeviceInfo/MemoryStatus" => {
                             if let Some(ms) = v.get("MemoryStatus")
-                                && let (Some(total), Some(free)) = (ms.get("Total").and_then(|t| t.as_i64()), ms.get("Free").and_then(|f| f.as_i64())) {
-                                    usage.total_memory = total;
-                                    usage.free_memory = free;
-                                }
-                        },
+                                && let (Some(total), Some(free)) = (
+                                    ms.get("Total").and_then(|t| t.as_i64()),
+                                    ms.get("Free").and_then(|f| f.as_i64()),
+                                )
+                            {
+                                usage.total_memory = total;
+                                usage.free_memory = free;
+                            }
+                        }
                         "Device/DeviceInfo/FlashMemoryStatus" => {
                             if let Some(fs) = v.get("FlashMemoryStatus")
-                                && let (Some(total), Some(free)) = (fs.get("Total").and_then(|t| t.as_i64()), fs.get("Free").and_then(|f| f.as_i64())) {
-                                    usage.available_flash_memory = free;
-                                    usage.used_flash_memory = total - free;
-                                }
-                        },
+                                && let (Some(total), Some(free)) = (
+                                    fs.get("Total").and_then(|t| t.as_i64()),
+                                    fs.get("Free").and_then(|f| f.as_i64()),
+                                )
+                            {
+                                usage.available_flash_memory = free;
+                                usage.used_flash_memory = total - free;
+                            }
+                        }
                         "Device/DeviceInfo/ProcessStatus/LoadAverage" => {
                             if let Ok(la) = serde_json::from_value::<serde_json::Value>(v.clone())
-                                && let Some(load_avg) = la.get("LoadAverage") {
-                                    if let Some(load1) = load_avg.get("Load1").and_then(|v| v.as_f64()) {
-                                        usage.load_average = load1;
-                                    }
-                                    if let Some(load5) = load_avg.get("Load5").and_then(|v| v.as_f64()) {
-                                        usage.load_average_5 = load5;
-                                    }
-                                    if let Some(load15) = load_avg.get("Load15").and_then(|v| v.as_f64()) {
-                                        usage.load_average_15 = load15;
-                                    }
+                                && let Some(load_avg) = la.get("LoadAverage")
+                            {
+                                if let Some(load1) = load_avg.get("Load1").and_then(|v| v.as_f64())
+                                {
+                                    usage.load_average = load1;
                                 }
-                        },
+                                if let Some(load5) = load_avg.get("Load5").and_then(|v| v.as_f64())
+                                {
+                                    usage.load_average_5 = load5;
+                                }
+                                if let Some(load15) =
+                                    load_avg.get("Load15").and_then(|v| v.as_f64())
+                                {
+                                    usage.load_average_15 = load15;
+                                }
+                            }
+                        }
                         "Device/DeviceInfo/ProcessStatus/CPUUsage" => {
                             if let Some(cpu) = v.as_f64().or(v.as_i64().map(|i| i as f64)) {
                                 usage.cpu_usage = cpu;
                             }
-                        },
+                        }
                         _ => {}
                     }
                 }

@@ -13,7 +13,7 @@ static ALLOCATOR: Jemalloc = Jemalloc;
 use axum::{
     extract::State,
     response::{IntoResponse, Response},
-    routing::{get, Router},
+    routing::{Router, get},
 };
 use clap::Parser;
 use std::sync::Arc;

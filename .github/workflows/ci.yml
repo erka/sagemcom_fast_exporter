@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install build tools
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 #5.4.0
+        with:
+          version: "2026.11.14"
+          add_shims_to_path: false
+
+      - name: Cache Rust builds
+        uses: jdx/mr-boxington-action@b3ef673bd77c5426927fe8836c6185cdae04c2dd # v1.7.4
+
+      - name: Check formatting
+        run: mise run fmt-check
+
+      - name: Clippy
+        run: mise run lint
+
+      - name: Build
+        run: mise run build
+
+      - name: Test
+        run: mise run test
+
+      - name: Vet
+        run: mise run vet
