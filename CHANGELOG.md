@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.13](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.12...v0.0.13) (2026-11-30)
+
+
+### Bug Fixes
+
+* cleanup ([d38484e](https://github.com/erka/sagemcom_fast_exporter/commit/d38484e6c94c391b7e4088a2460b7dbdb6cac434))
+
 ## [0.0.12](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.11...v0.0.12) (2026-10-30)
 
 
