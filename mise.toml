@@ -1,0 +1,42 @@
+[settings]
+lockfile = true
+locked = false
+idiomatic_version_file_enable_tools = ["rust"]
+
+[env]
+RUSTUP_AUTO_INSTALL = "0"
+
+[tools]
+"cargo:cargo-vet" = "0.10.3"
+mr-boxington = "1.22.0"
+
+[tasks.build]
+description = "Build"
+run = "mbx build --locked"
+
+[tasks.test]
+description = "Run tests"
+run = "mbx test --locked"
+
+[tasks.lint]
+run = "mbx clippy --locked --workspace --all-targets -- -D warnings"
+
+[tasks.fmt]
+description = "Format check the code"
+run = "cargo fmt"
+
+[tasks.fmt-check]
+description = "Format the code"
+run = "cargo fmt -- --check"
+
+[tasks.clean]
+description = "Clean all build assets"
+run = "cargo clean"
+
+[tasks.vet]
+description = "Verify all third-party dependencies are audited"
+run = "cargo vet"
+
+[tasks."vet:suggest"]
+description = "Suggest audits needed for unvetted crates"
+run = "cargo vet suggest"
