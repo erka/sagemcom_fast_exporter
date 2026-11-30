@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.14](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.13...v0.0.14) (2026-11-30)
+
+
+### Bug Fixes
+
+* move to mise and update deps ([#15](https://github.com/erka/sagemcom_fast_exporter/issues/15)) ([581c1b6](https://github.com/erka/sagemcom_fast_exporter/commit/581c1b67a365f9ec5e2fdb8ff70515988bedf409))
+
 ## [0.0.13](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.12...v0.0.13) (2026-11-30)
 
 
