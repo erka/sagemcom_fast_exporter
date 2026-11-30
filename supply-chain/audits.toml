@@ -1,4 +1,32 @@
 
 # cargo-vet audits file
 
-[audits]
+[[audits.aws-lc-rs]]
+who = "Roman Dmytrenko <rdmytrenko@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "1.19.0 -> 1.18.2"
+
+[[audits.aws-lc-sys]]
+who = "Roman Dmytrenko <rdmytrenko@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "0.41.0 -> 0.47.0"
+
+[[audits.aws-lc-sys]]
+who = "Roman Dmytrenko <rdmytrenko@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "0.41.0 -> 0.47.0"
+
+[[audits.aws-lc-sys]]
+who = "Roman Dmytrenko <rdmytrenko@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "0.41.0 -> 0.47.0"
+
+[[audits.aws-lc-sys]]
+who = "Roman Dmytrenko <rdmytrenko@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "0.41.0 -> 0.47.0"
+
+[[audits.aws-lc-sys]]
+who = "Roman Dmytrenko <rdmytrenko@gmail.com>"
+criteria = "safe-to-deploy"
+delta = "0.47.0 -> 0.46.0"
