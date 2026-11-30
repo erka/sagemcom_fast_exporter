@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.15](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.14...v0.0.15) (2026-11-30)
+
+
+### Bug Fixes
+
+* lower the aws-lc-rs to 1.18.2 ([#17](https://github.com/erka/sagemcom_fast_exporter/issues/17)) ([5e4de14](https://github.com/erka/sagemcom_fast_exporter/commit/5e4de144ea8a53c9d7724fe11e5d450b95757336))
+
 ## [0.0.14](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.13...v0.0.14) (2026-11-30)
 
 
