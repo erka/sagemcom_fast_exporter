@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.16](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.15...v0.0.16) (2026-11-30)
+
+
+### Bug Fixes
+
+* use correct target in release process ([fe1a590](https://github.com/erka/sagemcom_fast_exporter/commit/fe1a59064aea8eadad27de62edfd261f0e639889))
+
 ## [0.0.15](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.14...v0.0.15) (2026-11-30)
 
 
