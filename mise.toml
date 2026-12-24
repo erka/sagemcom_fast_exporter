@@ -7,8 +7,9 @@ idiomatic_version_file_enable_tools = ["rust"]
 RUSTUP_AUTO_INSTALL = "0"
 
 [tools]
-"cargo:cargo-vet" = "0.10.3"
+"cargo:cargo-vet" = "0.10"
 mr-boxington = "1.22.0"
+cargo-audit = "latest"
 
 [tasks.build]
 description = "Build"

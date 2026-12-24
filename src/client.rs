@@ -26,6 +26,16 @@ impl From<&str> for AuthMethod {
     }
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Action {
+    pub id: i64,
+    pub method: String,
+    pub xpath: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    pub parameters: Option<serde_json::Value>,
+}
+
 #[derive(Clone)]
 pub struct Client {
     host: String,
@@ -517,14 +527,4 @@ mod tests {
         assert_eq!(id, 123);
         assert_eq!(nonce, "4152204859");
     }
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Action {
-    pub id: i64,
-    pub method: String,
-    pub xpath: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[serde(default)]
-    pub parameters: Option<serde_json::Value>,
 }

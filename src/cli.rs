@@ -31,7 +31,10 @@ pub struct Args {
 
 impl Args {
     pub fn refresh_interval_secs(&self) -> u64 {
-        humantime::parse_duration(&self.refresh_interval)
+        self.refresh_interval
+            .parse::<jiff::Span>()
+            .ok()
+            .and_then(|span| std::time::Duration::try_from(span).ok())
             .map(|d| d.as_secs())
             .unwrap_or(300)
     }
