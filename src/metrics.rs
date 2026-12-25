@@ -495,7 +495,7 @@ impl Metrics {
         let optical_upper_optical_threshold = GaugeVec::new(
             Opts::new(
                 "sagemcom_fast_optical_upper_optical_threshold",
-                "Upper optical threshold",
+                "Upper optical threshold (dBm)",
             ),
             &["name", "alias"],
         )
@@ -507,7 +507,7 @@ impl Metrics {
         let optical_lower_optical_threshold = GaugeVec::new(
             Opts::new(
                 "sagemcom_fast_optical_lower_optical_threshold",
-                "Lower optical threshold",
+                "Lower optical threshold (dBm)",
             ),
             &["name", "alias"],
         )
@@ -519,7 +519,7 @@ impl Metrics {
         let optical_upper_transmit_power_threshold = GaugeVec::new(
             Opts::new(
                 "sagemcom_fast_optical_upper_transmit_power_threshold",
-                "Upper transmit power threshold",
+                "Upper transmit power threshold (dBm)",
             ),
             &["name", "alias"],
         )
@@ -531,7 +531,7 @@ impl Metrics {
         let optical_lower_transmit_power_threshold = GaugeVec::new(
             Opts::new(
                 "sagemcom_fast_optical_lower_transmit_power_threshold",
-                "Lower transmit power threshold",
+                "Lower transmit power threshold (dBm)",
             ),
             &["name", "alias"],
         )
@@ -1154,7 +1154,7 @@ impl Metrics {
                 .set(iface.lower_transmit_power_threshold / 1000.0);
             self.optical_bias_current
                 .with_label_values(&labels)
-                .set(iface.bias_current);
+                .set(iface.bias_current / 1000.0);
             self.optical_last_change
                 .with_label_values(&labels)
                 .set(iface.last_change as f64);
@@ -1434,5 +1434,66 @@ mod tests {
             .get();
 
         assert_eq!(eth_rx_first, eth_rx_second);
+    }
+
+    #[test]
+    fn update_scales_optical_metrics_to_named_units() {
+        let payload = json!({
+            "Device": {
+                "Optical": {
+                    "Interfaces": [{
+                        "Name": "opt0",
+                        "Alias": "WAN",
+                        "Temperature": 36421,
+                        "OpticalSignalLevel": -14509,
+                        "LowerOpticalThreshold": -127500,
+                        "UpperOpticalThreshold": -127500,
+                        "LowerTransmitPowerThreshold": -63500,
+                        "UpperTransmitPowerThreshold": -63500,
+                        "Voltage": 3292000,
+                        "BIASCurrent": 12318
+                    }]
+                }
+            }
+        });
+        let device: DeviceResponse = serde_json::from_value(payload).expect("device response");
+        let resources = ResourceUsage {
+            total_memory: 1024,
+            free_memory: 256,
+            available_flash_memory: 100,
+            used_flash_memory: 50,
+            cpu_usage: 12.5,
+            load_average: 1.0,
+            load_average_5: 2.0,
+            load_average_15: 3.0,
+        };
+
+        let mut metrics = Metrics::new();
+        metrics.update(&device, &resources);
+
+        let gathered: std::collections::HashMap<String, f64> = metrics
+            .registry
+            .gather()
+            .into_iter()
+            .map(|mf| {
+                let value = mf.get_metric()[0].get_gauge().value();
+                (mf.name().to_string(), value)
+            })
+            .collect();
+
+        for (name, want) in [
+            ("temperature_degrees_celsius", 36.421),
+            ("signal_level_dbm", -14.509),
+            ("lower_optical_threshold", -127.5),
+            ("upper_optical_threshold", -127.5),
+            ("lower_transmit_power_threshold", -63.5),
+            ("upper_transmit_power_threshold", -63.5),
+            ("voltage_volts", 3.292),
+            ("bias_current", 12.318),
+        ] {
+            let metric = format!("sagemcom_fast_optical_{}", name);
+            let got = gathered.get(&metric).copied();
+            assert_eq!(got, Some(want), "{} = {:?}, want {}", name, got, want);
+        }
     }
 }
