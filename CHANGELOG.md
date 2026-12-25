@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.0](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.16...v0.1.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* correct optical metric units and refresh dependencies ([#20](https://github.com/erka/sagemcom_fast_exporter/issues/20))
+
+### Bug Fixes
+
+* correct optical metric units and refresh dependencies ([#20](https://github.com/erka/sagemcom_fast_exporter/issues/20)) ([7ed8359](https://github.com/erka/sagemcom_fast_exporter/commit/7ed8359c6fae52495de5b21a4b007e6fa2551cfc))
+
 ## [0.0.16](https://github.com/erka/sagemcom_fast_exporter/compare/v0.0.15...v0.0.16) (2026-11-30)
 
 
